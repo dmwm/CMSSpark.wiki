@@ -18,26 +18,26 @@ jm_dir="/project/awg/cms/jm-data-popularity/avro-snappy"
 
 Output directory. Additional year, month and day subdirectories will be added ([more info](https://github.com/vkuznet/CMSSpark/wiki/Data-collection-and-aggregation-script#output-records)).
 ```
-output_dir="hdfs:///cms/users/jrumsevi/agg"
+output_dir="hdfs:///cms/users/vk/agg"
 ```
 
 ***
 
 Path for `stomp`. It is needed for file upload to MONIT.
 ```
-stomp_path="/afs/cern.ch/user/j/jrumsevi/CMSSpark/static/stomp.py-4.1.15-py2.7.egg"
+stomp_path="/path/CMSSpark/static/stomp.py-4.1.15-py2.7.egg"
 ```
 
 ***
 
 Credentials for uploading data to MONIT.
 ```
-credentials_json_path="/afs/cern.ch/user/j/jrumsevi/amq_broker.json"
+credentials_json_path="/path/amq_broker.json"
 ```
 
 ***
 
 Keytab file ([more info and generation](https://github.com/vkuznet/CMSSpark/wiki/Cron-job-and-keytab#keytab-file)) is used for renewing session while running as cron job. If script will not be used as cron job, value can be set to any direction. Or commented-out together with lines 51-52 (`principal=...` and `kinit ...`).
 ```
-keytab_dir="/afs/cern.ch/user/j/jrumsevi/agg.keytab"
+keytab_dir="/path/agg.keytab"
 ```
