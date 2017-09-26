@@ -37,8 +37,8 @@ In either case, script will check if all streams are ready (don't have tmp suffi
 Before script is ran, `PYTHONPATH` and `PATH` environment variables must be updated with `CMSSpark/src/python` and `CMSSpark/bin` directories respectively like this:
 
 ```
-export PYTHONPATH=$PYTHONPATH:/afs/cern.ch/user/j/jrumsevi/CMSSpark/src/python
-export PATH=/afs/cern.ch/user/j/jrumsevi/CMSSpark/bin:$PATH
+export PYTHONPATH=$PYTHONPATH:/your_path/CMSSpark/src/python
+export PATH=/your_path/CMSSpark/bin:$PATH
 ```
 
 ##### Usage
@@ -46,13 +46,13 @@ export PATH=/afs/cern.ch/user/j/jrumsevi/CMSSpark/bin:$PATH
 Script works with a single day at a time. Date must be specified after `--date` flag. It must be in YYYYMMDD format. Output directory must be specified after `--fout parameter`. Note that the output will be saved to `<output directory>/YYYY/MM/DD`. Aggregation:
 
 ```
-run_spark data_aggregation.py --yarn --date 20170915 --fout hdfs:///cms/users/jrumsevi/agg
+run_spark data_aggregation.py --yarn --date 20170915 --fout hdfs:///cms/users/vk/agg
 ```
 
 Data upload to MONIT:
 
 ```
-run_spark cern_monit.py --hdir hdfs:///cms/users/jrumsevi/agg/20170915 --stomp=<path to stomp> --amq <path to credentials json> --aggregation_schema
+run_spark cern_monit.py --hdir hdfs:///cms/users/vk/agg/20170915 --stomp=<path to stomp> --amq <path to credentials json> --aggregation_schema
 ```
 
 Both scripts have an optional `--verbose` parameter that would enable verbose output.
