@@ -11,5 +11,6 @@ CSV file for input can be generated using [download_and_concat.sh](../../CMSSpar
 Script usage example (dates 09-01 to 09-15):
 
 ```
-./download_and_concat.sh /cms/users/jrumsevi/agg 20170901 20170915
+# specify path on HDFS
+./download_and_concat.sh /cms/users/vk/agg 20170901 20170915
 ``` 
