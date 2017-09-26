@@ -1,5 +1,5 @@
 CMSSpark provides a python based framework to perform analytics tasks with CMS data-streams on CERN analytix cluster.
-To gain access to the cluster you need to login to analytix.cern.ch node (please obtain an account before that). In following sections you'll find all information you'll need to setup CMSSpark job.
+To gain access to the cluster you need to login to **analytix.cern.ch** node (please obtain an account before that). In following sections you'll find all information you'll need to setup CMSSpark job.
 
 * [Setup and usage](https://github.com/vkuznet/CMSSpark/wiki/Setup-and-usage)
 * [Data collection from multiple streams script](https://github.com/vkuznet/CMSSpark/wiki/Data-collection-from-multiple-streams-script)
