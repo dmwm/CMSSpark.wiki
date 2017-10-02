@@ -34,6 +34,7 @@ The configuration files should provides the following attributes:
 Here is an example of configuration file:
 
 ```
+{
     "output_dir" : "hdfs:///cms/users/vk/agg",
     "stomp_path" : "/data/users/vk/CMSSpark/static/stomp.py-4.1.15-py2.7.egg",
     "credentials" : "/data/users/vk/CMSSpark/acronjob/amq_broker.json",
@@ -42,4 +43,5 @@ Here is an example of configuration file:
     "cmssw_dir" : "/project/awg/cms/cmssw-popularity/avro-snappy",
     "eos_dir" : "/project/monitoring/archive/eos/logs/reports/cms",
     "jm_dir" : "/project/awg/cms/jm-data-popularity/avro-snappy"
+}
 ```
