@@ -26,7 +26,7 @@ Cron job table (`acrontab -l`) looks like this:
 
 ```
 # [Minute] [Hour] [Day_of_the_Month] [Month_of_the_Year] [Day_of_the_Week] [Command]
-   40       */4    *                  *                   *                 analytix /afs/cern.ch/user/j/jrumsevi/CMSSpark/src/bash/run_aggregation.sh
+   40       */4    *                  *                   *                 analytix /path/CMSSpark/bin/run_aggregation
 ```
 
 Cron job table can be edited with `acrontab -e` command.
