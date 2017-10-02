@@ -6,6 +6,5 @@ To gain access to the cluster you need to login to **analytix.cern.ch** node (pl
 * [Data collection from multiple streams script](https://github.com/vkuznet/CMSSpark/wiki/Data-collection-from-multiple-streams-script)
 * [Data collection and aggregation script](https://github.com/vkuznet/CMSSpark/wiki/Data-collection-and-aggregation-script)
 * [Cron job and keytab](https://github.com/vkuznet/CMSSpark/wiki/Cron-job-and-keytab)
-* [Aggregation bash script](https://github.com/vkuznet/CMSSpark/wiki/Aggregation-bash-script)
 * [Plot generation script](https://github.com/vkuznet/CMSSpark/wiki/Plot-generation-script)
 * [Statistics](https://github.com/vkuznet/CMSSpark/wiki/Statistics)
