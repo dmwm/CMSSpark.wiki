@@ -2,7 +2,7 @@
 
 The CMSSpark architecture is shown in figure below:
 
-![CMSSpark architecture](https://github.com/vkuznet/CMSSpark/blob/master/doc/CMSSPark.png)
+![CMSSpark architecture](https://github.com/vkuznet/CMSSpark/blob/master/doc/CMSSpark.png)
 
 It consists of several components:
 
