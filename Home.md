@@ -3,6 +3,7 @@ To gain access to the cluster you need to login to **analytix.cern.ch** node (pl
 
 * [Introduction](https://github.com/vkuznet/CMSSpark/wiki/Introduction)
 * [Architecture](https://github.com/vkuznet/CMSSpark/wiki/Architecture)
+* [Data streams](https://github.com/vkuznet/CMSSpark/wiki/Data-streams)
 * [Setup and usage of aggregation task](https://github.com/vkuznet/CMSSpark/wiki/Setup-and-usage)
 * [Data collection from multiple streams script](https://github.com/vkuznet/CMSSpark/wiki/Data-collection-from-multiple-streams-script)
 * [Data collection and aggregation script](https://github.com/vkuznet/CMSSpark/wiki/Data-collection-and-aggregation-script)
