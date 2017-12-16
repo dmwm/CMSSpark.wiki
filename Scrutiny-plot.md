@@ -5,9 +5,8 @@ In order to produce scrutiny plot we perform several steps to aggregate the data
 - collect dataset, campaign, release, era aggregated dataframes for desired period of time
 
 ### collection of phedex DataFrames
-`run_phedex.sh` script
+This step is done by running `run_spark phedex.py` script from CMSSpark, e.g.
 ```
-#!/bin/bash
 hdir=hdfs:///cms/users/vk
 dates=`python src/python/CMSSpark/dates.py --range --format="%Y%m%d" --ndays=346`
 for d in $dates; do
@@ -16,17 +15,31 @@ for d in $dates; do
     PYTHONPATH=$PWD/src/python bin/run_spark phedex.py --yarn --fout=$hdir --date=$d
 done
 ```
-runs over PhEDEx snapshots on HDFS and collects the following dataframes:
+It runs over PhEDEx snapshots on HDFS and collects the following DataFrames:
 ```
 date, site, dataset, size, replica_date, groupid
 ```
+The, we stage data back from HDFS to local disk:
+```
+hadoop fs -get $hdir/phedex .
+```
 
-We run this script as following:
+Finally, we use either python or Go code to merge all PhEDEx DataFrames into single DataFrame:
 ```
-./run_phedex.sh 2>&1 1>& phedex.log < /dev/null &
+# python script
+python src/python/CMSSpark/mergePhedex.py --idir=$PWD/phedex --fout=phedex.cs --dates 20170101-20171212
+# Go-based script
+go run src/Go/mergePhedex.go -idir=$PWD/phedex -fout phedex.csv -dates 20170101-20171212
 ```
+It produces the following DataFrame:
+```
+site,dataset,min_date,max_date,min_rdate,max_rdate,min_size,max_size,days,gid
+```
+where min/max-date/rdate/size are minimum and maximum date, replica create date and size, respectively. The days attribute is calculated from min/max dates, and gid is PhEDEx group id number.
 
-Finally, we use either python or Go code to merge all phedex dataframes into single one
+### collection of dataset, era, campaign, release DataFrames
+The next step is involved production of dataset, era, campaign and release DataFrames from HTCondor classAds logs merged (if necessary) with DBS database snapshot on HDFS. To produce these DataFrames we use `run_spark dbs_condor.py` combination of scripts in the following way:
 ```
-go run src/Go/mergePhedex.go -idir=$PWD/phedex -fout phedex.csv -dates 20170101-20171212 2>&1 1>& phedex.log
+PYTHONPATH=$PWD/src/python bin/run_spark dbs_condor.py --yarn --fout=$hdir --date=$d
 ```
+It yields results into `$hdir/dbs_condor` area on HDFS which we can stage back to local disk.
