@@ -7,7 +7,7 @@ In order to produce scrutiny plot we perform several steps to aggregate the data
 ### collection of phedex DataFrames
 This step is done by running `run_spark phedex.py` script from CMSSpark, e.g.
 ```
-hdir=hdfs:///cms/users/vk
+hdir=hdfs:///cms
 dates=`python src/python/CMSSpark/dates.py --range --format="%Y%m%d" --ndays=346`
 for d in $dates; do
     cmd="PYTHONPATH=$PWD/src/python bin/run_spark phedex.py --yarn --fout=$hdir --date=$d"
@@ -43,3 +43,9 @@ The next step is involved production of dataset, era, campaign and release DataF
 PYTHONPATH=$PWD/src/python bin/run_spark dbs_condor.py --yarn --fout=$hdir --date=$d
 ```
 It yields results into `$hdir/dbs_condor` area on HDFS which we can stage back to local disk.
+
+### automation
+The described above procedure for collecting PhEDEx and DBS+HTCondor information is automated via set of crontab jobs. In particular, we submit two scripts
+- `cron4phedex`
+- `cron4dbs_condor`
+They identify last date of data available on HDFS and submit appropriate jobs to collect aggregated DataFrames.
