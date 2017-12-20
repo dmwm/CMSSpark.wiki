@@ -5,6 +5,8 @@ This page provide description of all scripts available in CMSSpark.
 - `bin/run_spark` is a bash script which is a wrapper around spark-submit. It setups all necessary JAR (java archive libraries) to submit provided python script to HDFS+Spark.
 - `run_aggregation` is a bash script to aggregate CMS data-streams into records and submit them to CERN MONIT
 - `cron4aggregation` is a bash script to be used in crontab to submit `run_aggregation` script
+- `cron4dbs_condor` is a bash script to be used in crontab to submit `run_spark dbs_condor.py` script, it identifies last date of DBS+HTCondor data available on HDFS and use it in submission
+- `cron4phedex` is a bash script to be used in crontab to submit `run_spark phedex.py` script, it identifies last date of PhEDEx data available on HDFS and use it in submission
 
 ### processing scripts
 - `aso_stats.py` provides PySpark pipeline to collect ASO statistics
