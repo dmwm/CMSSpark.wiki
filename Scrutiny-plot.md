@@ -48,4 +48,5 @@ It yields results into `$hdir/dbs_condor` area on HDFS which we can stage back t
 The described above procedure for collecting PhEDEx and DBS+HTCondor information is automated via set of crontab jobs. In particular, we submit two scripts
 - `cron4phedex`
 - `cron4dbs_condor`
+
 They identify last date of data available on HDFS and submit appropriate jobs to collect aggregated DataFrames.
