@@ -6,6 +6,16 @@ Project files are stored in github repository. Files can be cloned by using:
 git clone https://github.com/vkuznet/CMSSpark.git
 ```
 
+### Setting up crontabs
+There are four different cron jobs you may setup:
+```
+0 */4 * * * /data/cms/CMSSpark/bin/cron4aggregation
+0 */2 * * * /data/cms/CMSSpark/bin/cron4phedex
+0 */3 * * * /data/cms/CMSSpark/bin/cron4dbs_condor
+0 21 * * * /data/cms/CMSSpark/bin/cron4phedex_df /data/cms/phedex
+```
+The first one `cron4aggregation` is responsible to fetch data from various HDFS data-streams, aggregate them and send to MONIT. Underneath it runs `run_aggregation` script. The second cronjob `cron4phedex` parses `block-replicas-shapshots` area on HDFS and collect all PhEDEx replica info from various CMS sites. It stores its result into `hdfs:///cms/phedex` area. The third cronjob `cron4dbs_condor` aggregates various metrics from DBS snapshot and HTCondor logs on HDFS. The results are stored into `hdfs:///cms/dbs_condor` area. There are four streams we aggregated so far over there: dataset, campaign, era, release. Finally, the `cron4phedex_df` cronjob collects phedex dataframes from HDFS, e.g. `hdfs:///cms/phedex/2018/01/01` and put results into provided local disk area `/data/cms/phedex/20180101`. And, it merge last set of dataframes which covers 1 year of data into `phedex_YYYYMMDD_YYYYMMDD.csv.gz` dataframe.
+
 ### Running using bash script
 
 ```
