@@ -1,3 +1,6 @@
+### Accessing HDFS
+To run CMSSpark you'll need to access data on HDFS (Hadoop File System). To do so please either configure your VM properly (CMS-VOC has proper puppet configuration to access HDFS) or setup an account on CERN analytix cluster. Once you'll have an account please login to the node where you'll run the code and proceed.
+
 ### Cloning from github
 
 Project files are stored in github repository. Files can be cloned by using:
@@ -6,43 +9,9 @@ Project files are stored in github repository. Files can be cloned by using:
 git clone https://github.com/vkuznet/CMSSpark.git
 ```
 
-### Setting up crontabs
-There are four different cron jobs you may setup:
-```
-0 */4 * * * /data/cms/CMSSpark/bin/cron4aggregation
-0 */2 * * * /data/cms/CMSSpark/bin/cron4phedex
-0 */3 * * * /data/cms/CMSSpark/bin/cron4dbs_condor
-0 21 * * * /data/cms/CMSSpark/bin/cron4phedex_df /data/cms/phedex
-```
-The first one `cron4aggregation` is responsible to fetch data from various HDFS data-streams, aggregate them and send to MONIT. Underneath it runs `run_aggregation` script. The second cronjob `cron4phedex` parses `block-replicas-shapshots` area on HDFS and collect all PhEDEx replica info from various CMS sites. It stores its result into `hdfs:///cms/phedex` area. The third cronjob `cron4dbs_condor` aggregates various metrics from DBS snapshot and HTCondor logs on HDFS. The results are stored into `hdfs:///cms/dbs_condor` area. There are four streams we aggregated so far over there: dataset, campaign, era, release. Finally, the `cron4phedex_df` cronjob collects phedex dataframes from HDFS, e.g. `hdfs:///cms/phedex/2018/01/01` and put results into provided local disk area `/data/cms/phedex/20180101`. And, it merge last set of dataframes which covers 1 year of data into `phedex_YYYYMMDD_YYYYMMDD.csv.gz` dataframe.
-
-### Running using bash script
-
-```
-# located CMSSpark on your system
-wdir=$/path/CMSSpark
-export PATH=$wdir/bin:$PATH
-export PYTHONPATH=$wdir/src/python:$PYTHONPATH
-CMSSPARK_CONF=$widr/etc/conf.json
-# run run_aggregation script with certain date
-run_aggregation $CMSSPARK_CONF 20170928 2>&1 1>& 20170928.log &
-```
-
-### Bash script working algorithm
-
-Firstly bash script finds newest available AAA, EOS, CMSSW and JM logs and
-saves dates in YYYYMMDD format. This is achieved by recursively listing all
-directories in hadoop file system. Script then checks if dates for all sources
-are equal. If yes, then it is checked if output for such date exists. If it
-does exist, script quits, because it was already run for this day. If it does
-not exist, script runs with given date. Note that if outputs are available for
-2017-09-15, 2017-09-15, 2017-09-15 and 2017-09-14, script will not run at all
-rather than running for 2017-09-14!
-
 ### Configuration
+In order to run CMSSpark code you'll need to configure it initially. The you may use a default configuration file found in [etc/conf.json](https://github.com/vkuznet/CMSSpark/blob/master/etc/conf.json).
 
-Configuration should be provided by external JSON file. An example of
-configuration can be found in [etc/conf.json](https://github.com/vkuznet/etc/conf.json).
 The configuration files should provides the following attributes:
 - location of aaa,cmssw,eos,jm directories to read data from defined as
   aaa_dir, cmssw_dir, eos_dir and jm_dir, respectively
@@ -67,27 +36,58 @@ Here is an example of configuration file:
 }
 ```
 
-### Running individual steps
-`run_aggregation` script constits of two steps:
-- the aggregation part which collects information from various HDFS streams
-- MONIT submission part which submits aggregation information from previous
-  step into CERN MONIT system
-If necessary, those steps can be run separately.
-
-##### Aggregation part
-
-Script works with a single day at a time. Date must be specified after `--date` flag. It must be in YYYYMMDD format. Output directory must be specified after `--fout parameter`. Note that the output will be saved to `<output directory>/YYYY/MM/DD`. Aggregation:
+### keytab file
+Keytab file is used for renewing session while running as cron job. Keytab file can be generated with following commands (replace \<username\> with your username and feel free to use any name you wish instead of agg.keytab which is used here):
 
 ```
-run_spark data_aggregation.py --yarn --date 20170915 --fout hdfs:///cms/users/vk/agg
+cd /tmp
+ktutil
+ktutil:  addent -password -p <username>@CERN.CH -k 1 -e rc4-hmac
+ktutil:  addent -password -p <username>@CERN.CH -k 1 -e aes256-cts
+ktutil:  wkt agg.keytab
+ktutil:  quit
+
+mv agg.keytab <YOUR_DIRECTORY>
+```
+Once you'll generate your keytab file please remember to restrict access to it since it contains your Kerberos credentials, we suggest to use change its permission as following:
+```
+chmod 0600 <YOUR_DIRECTORY>/agg.keytab
+```
+Finally, adjust your CMSSpark config to point to your keytab file.
+
+### How to run CMSSpark
+Once you'll have your code in place you'll need to setup proper environment, e.g.
+```
+export PYTHONPATH=<YOUR_PATH>/CMSSpark/src/python/CMSSpark:$PYTHONPATH
+export PATH=<YOUR_PATH>/CMSSpark/bin:$PATH
+```
+Then you can run CMSSpark scripts as following:
+```
+run_spark <script_name> <parameters
+```
+For example, to run [dbs_condor.py](https://github.com/vkuznet/CMSSpark/blob/master/src/python/CMSSpark/dbs_condor.py) workflow you'll invoke it as
+```
+run_spark dbs_condor.py --fout=hdfs:///cms/users/vk/dbs_condor --yarn
+```
+Here are more examples how to run different workflows:
+```
+# DBS+PhEDEx
+apatterns="*BUNNIES*,*Commissioning*,*RelVal*"
+hdir=hdfs:///cms/users/vk/datasets
+run_spark dbs_phedex.py --fout=$hdir --antipatterns=$apatterns --yarn --verbose
+
+# DBS+CMSSW
+run_spark dbs_cmssw.py --verbose --yarn --fout=hdfs:///cms/users/vk/cmssw --date=20170411
+
+# DBS+AAA
+run_spark dbs_aaa.py --verbose --yarn --fout=hdfs:///cms/users/vk/aaa --date=20170411
+
+# DBS+EOS
+run_spark dbs_eos.py --verbose --yarn --fout=hdfs:///cms/users/vk/eos --date=20170411
+
+# WMArchive examples:
+run_spark wmarchive.py --fout=hdfs:///cms/users/vk/wma --date=20170411
+run_spark wmarchive.py --fout=hdfs:///cms/users/vk/wma --date=20170411,20170420 --yarn
+run_spark wmarchive.py --fout=hdfs:///cms/users/vk/wma --date=20170411-20170420 --yarn
 ```
 
-#### Data upload to MONIT
-
-```
-run_spark cern_monit.py --hdir hdfs:///cms/users/vk/agg/20170915 --stomp=<path to stomp> --amq <path to credentials json> --aggregation_schema
-```
-
-Both scripts have an optional `--verbose` parameter that would enable verbose output.
-
-`--aggregation_schema` is needed in order to use correct scheme so data types (string, int, long) would be correct.
