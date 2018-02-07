@@ -7,7 +7,7 @@ The CMSSpark architecture is shown in figure below:
 It consists of several components:
 
 - a wrapper script [run_spark](https://github.com/dmwm/CMSSpark/blob/master/bin/run_spark)
-- a user based python template code which should implement initialization of
+- a user based python template code (we call it workflow) which should implement initialization of
   Spark context and data processing pipeline
   - [dbs_aaa.py](https://github.com/dmwm/CMSSpark/blob/master/src/python/CMSSpark/dbs_aaa.py) represents an example of python template to aggregate data between CMS DBS and AAA records on HDFS. More examples can be found in the same location
   - [cern_monit.py](https://github.com/dmwm/CMSSpark/blob/master/src/python/CMSSpark/cern_monit.py) represents an example of python template to send data to CERN MONIT system
