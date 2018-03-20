@@ -58,7 +58,7 @@ Finally, adjust your CMSSpark config to point to your keytab file.
 ### How to run CMSSpark
 Once you'll have your code in place you'll need to setup proper environment, e.g.
 ```
-export PYTHONPATH=<YOUR_PATH>/CMSSpark/src/python/CMSSpark:$PYTHONPATH
+export PYTHONPATH=<YOUR_PATH>/CMSSpark/src/python:$PYTHONPATH
 export PATH=<YOUR_PATH>/CMSSpark/bin:$PATH
 ```
 Then you can run CMSSpark scripts as following:
